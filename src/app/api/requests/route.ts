@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServerSupabase } from "@/lib/supabase/server";
+import { createServerSupabase, createServiceClient } from "@/lib/supabase/server";
+import { emailNewRequest } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   try {
@@ -39,6 +40,23 @@ export async function POST(req: NextRequest) {
       console.error("Service request insert error:", error);
       return NextResponse.json({ error: "Kunde inte skapa förfrågan: " + error.message }, { status: 500 });
     }
+
+    // Notify workshops in the same city via email
+    try {
+      const sc = createServiceClient();
+      const { data: workshops } = await sc
+        .from("workshops")
+        .select("email")
+        .ilike("city", body.city || "%");
+
+      if (workshops) {
+        for (const w of workshops.slice(0, 20)) {
+          if (w.email) {
+            emailNewRequest(w.email, body.make || "", body.model || "", body.service || "", body.city || "");
+          }
+        }
+      }
+    } catch { /* don't block request creation if email fails */ }
 
     return NextResponse.json({ request: data });
   } catch (err) {

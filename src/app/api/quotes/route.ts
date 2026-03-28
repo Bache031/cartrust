@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServerSupabase } from "@/lib/supabase/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createServerSupabase, createServiceClient } from "@/lib/supabase/server";
+import { emailNewQuote } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   try {
@@ -59,6 +59,18 @@ export async function POST(req: NextRequest) {
       .from("service_requests")
       .update({ status: "quoted" })
       .eq("id", request_id);
+
+    // Email the customer about the new quote
+    try {
+      const { data: request } = await serviceClient.from("service_requests").select("customer_id").eq("id", request_id).single();
+      if (request) {
+        const { data: customer } = await serviceClient.from("profiles").select("email").eq("id", request.customer_id).single();
+        const { data: ws } = await serviceClient.from("workshops").select("name").eq("id", workshop_id).single();
+        if (customer?.email) {
+          emailNewQuote(customer.email, ws?.name || "Verkstad", Number(price), availability || "", request_id);
+        }
+      }
+    } catch { /* don't block quote creation */ }
 
     return NextResponse.json({ quote: data });
   } catch (err) {

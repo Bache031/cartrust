@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabase, createServiceClient } from "@/lib/supabase/server";
+import { emailBookingConfirmed } from "@/lib/email";
 
 export async function POST(
   req: NextRequest,
@@ -101,6 +102,15 @@ export async function POST(
       console.error("Booking insert error:", bookingError);
       return NextResponse.json({ error: "Kunde inte skapa bokning: " + bookingError.message }, { status: 500 });
     }
+
+    // Email booking confirmation to customer
+    try {
+      const { data: customer } = await sc.from("profiles").select("email").eq("id", user.id).single();
+      if (customer?.email) {
+        const carInfo = `${request.car_make || ""} ${request.car_model || ""} ${request.car_year || ""}`.trim();
+        emailBookingConfirmed(customer.email, workshopName, quote.price, carInfo, request.service_type || "");
+      }
+    } catch { /* don't block booking */ }
 
     return NextResponse.json({ booking });
   } catch (err) {
