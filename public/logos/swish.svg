@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sa" x1="113" x2="84" y1="83" y2="11" gradientTransform="matrix(.328 0 0 .404 18.2 7.49)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ef2131"/><stop offset="1" stop-color="#fecf2c"/></linearGradient>
+    <linearGradient id="sb" x1="71" x2="11" y1="28" y2="141" gradientTransform="matrix(.348 0 0 .381 18.2 7.49)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbc52c"/><stop offset=".26" stop-color="#f87130"/><stop offset=".56" stop-color="#ef52e2"/><stop offset="1" stop-color="#661eec"/></linearGradient>
+    <linearGradient id="sc" x1="29" x2="57" y1="57" y2="128" gradientTransform="scale(.328 .404)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#78f6d8"/><stop offset=".27" stop-color="#77d1f6"/><stop offset=".55" stop-color="#70a4f3"/><stop offset="1" stop-color="#661eec"/></linearGradient>
+    <linearGradient id="sd" x1="63" x2="122" y1="120" y2="8" gradientTransform="scale(.348 .381)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#536eed"/><stop offset=".25" stop-color="#54c3ec"/><stop offset=".56" stop-color="#64d769"/><stop offset="1" stop-color="#fecf2c"/></linearGradient>
+  </defs>
+  <path fill="url(#sa)" d="M18.2 60.88C31.06 67.03 46.93 63.99 56.51 52.57 67.87 39.03 66.11 18.85 52.57 7.49L43.57 18.22c10.58 8.87 11.96 24.64 3.08 35.22-7.08 8.43-18.73 11.25-28.45 7.45"/>
+  <path fill="url(#sb)" d="M18.2 60.88c12.86 6.15 28.72 3.11 38.31-8.32 1.17-1.4 2.21-2.87 3.1-4.39 1.51-9.41-1.82-19.35-9.65-25.92-1.99-1.67-4.14-3.01-6.4-4.04 10.58 8.87 11.95 24.64 3.08 35.22-7.08 8.43-18.73 11.25-28.45 7.45"/>
+  <path fill="url(#sc)" d="M45.8 3.12C32.94-3.03 17.07.01 7.49 11.43-3.87 24.97-2.11 45.15 11.43 56.51l9-10.72C14.79 41.02 13.41 25.25 22.29 14.67c7.08-8.43 18.73-11.25 28.45-7.45"/>
+  <path fill="url(#sd)" d="M45.8 3.12C32.94-3.03 17.07.01 7.49 11.43c-1.17 1.4-2.21 2.87-3.1 4.39-1.51 9.41 1.82 19.35 9.65 25.92 1.99 1.67 4.14 3.01 6.4 4.04C14.79 41.02 13.41 25.25 22.29 14.67c7.08-8.43 18.73-11.25 28.45-7.45"/>
+</svg>
